@@ -89,13 +89,17 @@ class TestMe:
 @pytest.mark.asyncio(loop_scope="session")
 class TestRefreshAndLogout:
     async def test_refresh_rotates_token(self, client: AsyncClient):
-        await client.post("/api/v1/auth/register", json={
+        reg = await client.post("/api/v1/auth/register", json={
             "email": "refresh@example.com",
             "full_name": "Refresh User",
             "password": "secret123",
         })
-        # Cookie is set automatically by httpx
-        resp = await client.post("/api/v1/auth/refresh")
+        # secure=True cookie won't auto-send over http://, pass it explicitly
+        refresh_tok = reg.cookies.get("refresh_token")
+        resp = await client.post(
+            "/api/v1/auth/refresh",
+            cookies={"refresh_token": refresh_tok},
+        )
         assert resp.status_code == 200
         assert "access_token" in resp.json()
 

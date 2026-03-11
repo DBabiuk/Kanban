@@ -257,7 +257,7 @@ class TestCardReorder:
         assert resp.status_code == 400
 
     async def test_reorder_requires_member_role(self, client: AsyncClient):
-        owner_tok, _, ws_id, board_id = await _setup(
+        owner_tok, ws_id, board_id = await _setup(
             client, "reorder_perm_owner@example.com"
         )
         col_id = await _make_column(client, owner_tok, board_id)

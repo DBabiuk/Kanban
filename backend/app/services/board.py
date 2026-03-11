@@ -76,4 +76,4 @@ class ColumnService:
     ) -> list[ColumnOut]:
         await self.repo.reorder(board_id, data.columns)
         board = await self.board_repo.get_by_id(board_id)
-        return [ColumnOut.model_validate(c) for c in board.columns]
+        return [ColumnOut.model_validate(c) for c in sorted(board.columns, key=lambda c: c.order)]
