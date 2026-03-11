@@ -18,7 +18,7 @@ async def _setup(client: AsyncClient, email: str) -> tuple[str, str]:
 def _auth(token): return {"Authorization": f"Bearer {token}"}
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestBoardCRUD:
     async def test_create_board(self, client: AsyncClient):
         token, ws_id = await _setup(client, "board_create@example.com")
@@ -100,7 +100,7 @@ class TestBoardCRUD:
         assert resp.status_code == 403
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestColumnCRUD:
     async def _create_board(self, client, token, ws_id, title="Board") -> str:
         resp = await client.post(

@@ -20,7 +20,7 @@ TestSessionLocal = async_sessionmaker(
 )
 
 
-@pytest_asyncio.fixture(scope="session", autouse=True)
+@pytest_asyncio.fixture(scope="session", loop_scope="session", autouse=True)
 async def setup_test_db():
     """Create all tables once per test session, drop on teardown."""
     async with test_engine.begin() as conn:
@@ -31,7 +31,7 @@ async def setup_test_db():
     await test_engine.dispose()
 
 
-@pytest_asyncio.fixture
+@pytest_asyncio.fixture(loop_scope="session")
 async def db_session():
     """Yields a session that is rolled back after each test (isolation)."""
     async with TestSessionLocal() as session:
@@ -39,7 +39,7 @@ async def db_session():
         await session.rollback()
 
 
-@pytest_asyncio.fixture
+@pytest_asyncio.fixture(loop_scope="session")
 async def client(db_session: AsyncSession):
     """HTTP test client with:
     - DB overridden to the rolled-back test session

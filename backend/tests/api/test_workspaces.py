@@ -14,7 +14,7 @@ def _auth(token: str) -> dict:
     return {"Authorization": f"Bearer {token}"}
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestWorkspaceCRUD:
     async def test_create_workspace(self, client: AsyncClient):
         token = await _register(client, "ws_create@example.com")
@@ -83,7 +83,7 @@ class TestWorkspaceCRUD:
         assert resp.status_code == 403
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestMemberManagement:
     async def test_invite_member(self, client: AsyncClient):
         owner_token = await _register(client, "inv_owner@example.com")

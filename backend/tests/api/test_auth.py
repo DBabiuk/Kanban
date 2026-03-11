@@ -2,7 +2,7 @@ import pytest
 from httpx import AsyncClient
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestRegister:
     async def test_register_success(self, client: AsyncClient):
         resp = await client.post("/api/v1/auth/register", json={
@@ -31,7 +31,7 @@ class TestRegister:
         assert resp.status_code == 422
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestLogin:
     async def test_login_success(self, client: AsyncClient):
         await client.post("/api/v1/auth/register", json={
@@ -66,7 +66,7 @@ class TestLogin:
         assert resp.status_code == 401
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestMe:
     async def test_me_authenticated(self, client: AsyncClient):
         reg = await client.post("/api/v1/auth/register", json={
@@ -86,7 +86,7 @@ class TestMe:
         assert resp.status_code == 401
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestRefreshAndLogout:
     async def test_refresh_rotates_token(self, client: AsyncClient):
         await client.post("/api/v1/auth/register", json={

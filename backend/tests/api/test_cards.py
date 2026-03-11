@@ -24,7 +24,7 @@ async def _make_column(client, token, board_id, title="Col") -> str:
     return r.json()["id"]
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestCardCRUD:
     async def test_create_card(self, client: AsyncClient):
         token, _, board_id = await _setup(client, "card_create@example.com")
@@ -107,7 +107,7 @@ class TestCardCRUD:
         assert resp.status_code == 204
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestLabels:
     async def test_create_and_list_labels(self, client: AsyncClient):
         token, _, board_id = await _setup(client, "label_create@example.com")
@@ -146,7 +146,7 @@ class TestLabels:
         assert not any(l["id"] == label_id for l in resp.json()["labels"])
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestAssignees:
     async def test_assign_and_unassign(self, client: AsyncClient):
         token, ws_id, board_id = await _setup(client, "assign_owner@example.com")
@@ -181,7 +181,7 @@ class TestAssignees:
         assert not any(u["id"] == user2_id for u in resp.json()["assignees"])
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestCardReorder:
     async def test_reorder_within_column(self, client: AsyncClient):
         token, _, board_id = await _setup(client, "reorder_same@example.com")

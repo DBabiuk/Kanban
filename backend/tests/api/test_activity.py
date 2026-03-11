@@ -31,7 +31,7 @@ def _auth(token):
     return {"Authorization": f"Bearer {token}"}
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 class TestActivityEndpoint:
     async def test_empty_activity(self, client: AsyncClient):
         token, _, ws_id, board_id = await _setup(client, "act_empty@example.com")
