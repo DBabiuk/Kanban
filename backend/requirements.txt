@@ -1,0 +1,36 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# Database
+sqlalchemy==2.0.36
+asyncpg==0.30.0        # async driver (app)
+psycopg2-binary==2.9.10 # sync driver (Alembic migrations)
+alembic==1.14.0
+
+# Redis
+redis==5.2.1
+
+# Auth
+passlib[bcrypt]==1.7.4
+bcrypt==4.2.1           # pin explicitly; passlib 1.7.4 + bcrypt 4.x needs truncate_error=False
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.20
+
+# Config
+pydantic-settings==2.7.0
+pydantic[email]==2.10.4
+
+# Background tasks
+apscheduler==3.10.4
+
+# Email
+aiosmtplib==3.0.2
+
+# Dev / testing
+pytest==8.3.4
+pytest-asyncio==0.25.0
+pytest-cov==6.0.0
+httpx==0.28.1
+factory-boy==3.3.1
+faker==33.1.0
