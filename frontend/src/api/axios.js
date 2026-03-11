@@ -40,6 +40,11 @@ api.interceptors.response.use(
       return Promise.reject(error)
     }
 
+    // Auth endpoints return 401 for wrong credentials — don't attempt refresh
+    if (originalRequest.url?.startsWith('/auth/')) {
+      return Promise.reject(error)
+    }
+
     if (isRefreshing) {
       return new Promise((resolve, reject) => {
         refreshQueue.push({ resolve, reject })
