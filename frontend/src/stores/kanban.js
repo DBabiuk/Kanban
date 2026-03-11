@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import { boardsApi, columnsApi } from '@/api/boards'
 import { cardsApi, labelsApi } from '@/api/cards'
 

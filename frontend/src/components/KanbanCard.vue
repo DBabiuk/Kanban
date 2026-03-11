@@ -43,7 +43,7 @@
       <!-- Assignee avatars (right-aligned) -->
       <div v-if="card.assignees?.length" class="ml-auto flex -space-x-1">
         <div
-          v-for="(user, idx) in card.assignees.slice(0, 3)"
+          v-for="user in card.assignees.slice(0, 3)"
           :key="user.id"
           class="w-5 h-5 rounded-full bg-primary-500 flex items-center justify-center text-white text-[9px] font-bold border border-white dark:border-gray-700"
           :title="user.full_name"

@@ -88,6 +88,7 @@
 </template>
 
 <script setup>
+/* eslint-disable vue/no-mutating-props */
 import { ref, computed, watch } from 'vue'
 
 const props = defineProps({
@@ -111,7 +112,8 @@ watch(() => props.filters.search, (v) => { if (!v) localSearch.value = '' })
 function toggle(key, value) {
   const arr = props.filters[key]
   const idx = arr.indexOf(value)
-  idx === -1 ? arr.push(value) : arr.splice(idx, 1)
+  if (idx === -1) arr.push(value)
+  else arr.splice(idx, 1)
 }
 
 function clearAll() {

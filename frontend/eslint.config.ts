@@ -28,5 +28,8 @@ export default defineConfigWithVueTs(
 
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
+  // Project uses plain JS in Vue SFCs — no lang="ts" required
+  { rules: { 'vue/block-lang': 'off' } },
+
   skipFormatting,
 )

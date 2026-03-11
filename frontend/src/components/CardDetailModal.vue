@@ -198,7 +198,7 @@
 </template>
 
 <script setup>
-import { ref, watch, computed } from 'vue'
+import { ref, watch } from 'vue'
 import { useKanbanStore } from '@/stores/kanban'
 import { useUiStore } from '@/stores/ui'
 

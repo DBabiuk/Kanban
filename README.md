@@ -7,8 +7,8 @@ A full-stack project management application with real-time collaboration, built 
 ![Board view](docs/screenshots/screenshot1.png)
 
 <p align="center">
-  <img src="docs/screenshots/screenshot2.png" width="49%" />
-  <img src="docs/screenshots/screenshot3.png" width="49%" />
+  <img src="docs/screenshots/screenshot2.png" />
+  <img src="docs/screenshots/screenshot3.png" />
 </p>
 
 ## Tech Stack
